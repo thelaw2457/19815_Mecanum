@@ -220,9 +220,9 @@ public class BioBuzz_Auto extends LinearOpMode {
             sleep(500);
             drive(.5, .5, 0, 0, 1.5);//turn right
             sleep(1500);
-            drive(.5, .5, .5, .5, 1);//forward
+            drive(.5, .5, .5, .5, 1.2);//forward
             sleep(500);
-            drive(.4, -.4, -.4, .4, .75);//park*/
+            drive(.4, -.4, -.4, .4, .5);//park*/
 
 
 //driveToPositionPID(double targetX_mm, double targetY_mm, double targetHeadingDeg, int shooterSpeed, double kickerPos, double intakeSpeed, int flowerPos, double timeoutSeconds)
@@ -382,6 +382,7 @@ public class BioBuzz_Auto extends LinearOpMode {
         Shooter.setVelocity(0);
         SecondaryShooter.setVelocity(0);
         Intake.setVelocity(0);
+        Kicker.setPosition(.15);
     }
 
     public void intake() {

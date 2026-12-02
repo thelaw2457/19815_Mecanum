@@ -35,6 +35,7 @@ public class BioBuzz_AutoUntippedSide extends LinearOpMode {
     public static double KI_HEADING = 0.0001;
     public static double KD_HEADING = 0.001;
     private DcMotor FrontLeft;
+    private DcMotorEx secondaryShooter;
     private DcMotor FrontRight;
     private DcMotor BackLeft;
     private DcMotor BackRight;
@@ -51,6 +52,10 @@ public class BioBuzz_AutoUntippedSide extends LinearOpMode {
         // -------------------------
         // Hardware Mapping
         // -------------------------
+        secondaryShooter = hardwareMap.get(
+                DcMotorEx.class,
+                "Shooter2"
+        );
         gyro = hardwareMap.get(
                 GoBildaPinpointDriver.class,
                 "gyro"
@@ -165,10 +170,13 @@ public class BioBuzz_AutoUntippedSide extends LinearOpMode {
 
             // Drive forward at 0.4 power for 1.0 second
             sleep(15000);
-            shoot(1760);
-            drive(0.4, 0.4, 0.4, 0.4, .5);
+            shoot(692, 965);
+            drive(0.4, 0.4, 0.4, 0.4, .5);//Forward from wall
             sleep(500);
-            drive(-0.6, 0.6, 0.6, -0.6, .5);
+            drive(.5, .5, 0, 0, 1.5);//Left)
+            sleep(1000);
+            drive(.5, .5, .5, .5, .3);//go forward
+            sleep(500);
 
 
 //driveToPositionPID(double targetX_mm, double targetY_mm, double targetHeadingDeg, int shooterSpeed, double kickerPos, double intakeSpeed, int flowerPos, double timeoutSeconds)
@@ -296,14 +304,21 @@ public class BioBuzz_AutoUntippedSide extends LinearOpMode {
         BackRight.setPower(0);
     }
 
-    public void shoot(int ShooterSpeed) {
-        Hood.setPosition(.73);
+    public void shoot(int ShooterSpeed, int SecondaryShooterSpeed) {
         Shooter.setVelocity(ShooterSpeed);
-        sleep(3000);
-        Kicker.setPosition(.29);
-        sleep(3000);
+        secondaryShooter.setVelocity(SecondaryShooterSpeed);
+        sleep(4000);
+        Kicker.setPosition(.4);
+        sleep(5000);
         Kicker.setPosition(.15);
+        sleep(1000);
+        Kicker.setPosition(.4);
+        sleep(1000);
         Shooter.setVelocity(0);
+        secondaryShooter.setVelocity(0);
+        Intake.setVelocity(0);
+        Kicker.setPosition(.15);
+
     }
 
     public void intake() {

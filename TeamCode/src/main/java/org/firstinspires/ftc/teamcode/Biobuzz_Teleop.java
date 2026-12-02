@@ -80,7 +80,6 @@ public class Biobuzz_Teleop extends LinearOpMode {
         // -------------------------
         Flower.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         Intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        Intake.setDirection(DcMotor.Direction.REVERSE);
 
         Shooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
