@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
@@ -20,6 +21,7 @@ public class Biobuzz_Teleop extends LinearOpMode {
     // -------------------------
     public static double SHOOTER_P = 10.0;
     private DcMotor FrontLeft;
+    private CRServo Agitator;
     private DcMotor FrontRight;
     private DcMotor BackLeft;
     private DcMotor BackRight;
@@ -41,7 +43,6 @@ public class Biobuzz_Teleop extends LinearOpMode {
     private Servo Kicker;
     private DcMotor Flower;
     private DcMotorEx SecondaryShooter;
-    private Servo Hood;
 
 
     @Override
@@ -51,7 +52,7 @@ public class Biobuzz_Teleop extends LinearOpMode {
         // -------------------------
 
         gyro = hardwareMap.get(GoBildaPinpointDriver.class, "gyro");
-
+        Agitator = hardwareMap.get(CRServo.class, "Agitator");
         FrontLeft = hardwareMap.get(DcMotor.class, "FrontLeft");
         FrontRight = hardwareMap.get(DcMotor.class, "FrontRight");
         BackLeft = hardwareMap.get(DcMotor.class, "BackLeft");
@@ -64,7 +65,7 @@ public class Biobuzz_Teleop extends LinearOpMode {
 
         Kicker = hardwareMap.get(Servo.class, "Kicker");
         Flower = hardwareMap.get(DcMotor.class, "Flower");
-        Hood = hardwareMap.get(Servo.class, "Hood");
+
 
         // -------------------------
         // Motor directions
@@ -74,6 +75,7 @@ public class Biobuzz_Teleop extends LinearOpMode {
 
         FrontRight.setDirection(DcMotor.Direction.FORWARD);
         BackRight.setDirection(DcMotor.Direction.FORWARD);
+
 
         // -------------------------
         // Encoder / velocity setup
@@ -111,7 +113,7 @@ public class Biobuzz_Teleop extends LinearOpMode {
         gyro.setPosition(startingPosition);
 
 
-        Kicker.setPosition(.15);
+        Kicker.setPosition(.21);
 
 
         telemetry.addLine("Initialized");
@@ -125,9 +127,8 @@ public class Biobuzz_Teleop extends LinearOpMode {
 
 
         waitForStart();
-        double hoodPos = .8;
-        Hood.setPosition(hoodPos);
-        Kicker.setPosition(.15);
+
+        Kicker.setPosition(.21);
         boolean previousA = false;
         int closeSpeed = 1400; //Straight Up Hood
         int midSpeed = 0; //Straight Up Hood
@@ -172,34 +173,20 @@ public class Biobuzz_Teleop extends LinearOpMode {
                 Intake.setPower(0);
             }
 
-            if (gamepad2.dpad_left) {
-                secondaryShooterSpeed -= 10;
-                SecondaryShooter.setVelocity(secondaryShooterSpeed);
-            }
-            if (gamepad2.dpad_right) {
-                secondaryShooterSpeed += 10;
-                SecondaryShooter.setVelocity(secondaryShooterSpeed);
-            }
-            if (gamepad2.dpad_up) {
-                midSpeed += 10;
-                Shooter.setVelocity(midSpeed);
-            }
-            if (gamepad2.dpad_down) {
-                midSpeed -= 10;
-                Shooter.setVelocity(midSpeed);
-            }
+
             if (gamepad2.y) {
                 Intake.setVelocity(1500);
-                Shooter.setVelocity(692); //1800
+                Shooter.setVelocity(687);//1800
                 //Shooter.setVelocityPIDFCoefficients(0, 0, 0, 0);
                 SecondaryShooter.setVelocity(965);
-                Hood.setPosition(.87);
+
 
             }
+
 
             if (gamepad2.a) {
 
-                Hood.setPosition(.8);
+
                 SecondaryShooter.setVelocity(closeSpeed);
                 Shooter.setVelocity(closeSpeed); //1400
 
@@ -214,19 +201,21 @@ public class Biobuzz_Teleop extends LinearOpMode {
             if (gamepad2.x) {
                 Shooter.setVelocity(0);
                 SecondaryShooter.setVelocity(0);
+                Agitator.setPower(0);
             }
 
 
             if (gamepad1.right_trigger > .4) {
-
+                Agitator.setPower(1);
                 Kicker.setPosition(0.33);
-                sleep(3000);
-                Kicker.setPosition(0.15);
             }
             // -------------------------
             // Kicker: Bumpers
             // -------------------------
-
+            if (gamepad1.left_trigger > .4) {
+                Agitator.setPower(0);
+                Kicker.setPosition(0.21);
+            }
 
             // -------------------------
             if (gamepad2.right_bumper) {
@@ -236,7 +225,7 @@ public class Biobuzz_Teleop extends LinearOpMode {
 
 
             if (gamepad2.left_bumper) {
-                Kicker.setPosition(.15);
+                Kicker.setPosition(.21);
             }
 
 
@@ -335,9 +324,6 @@ public class Biobuzz_Teleop extends LinearOpMode {
 
             telemetry.addData("Kicker",
                     "%.2f", Kicker.getPosition());
-
-
-            telemetry.addData("HoodPos", Hood.getPosition());
 
 
             telemetry.update();

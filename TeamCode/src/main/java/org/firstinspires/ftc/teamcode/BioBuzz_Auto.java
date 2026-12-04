@@ -5,6 +5,7 @@ import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
@@ -53,6 +54,7 @@ public class BioBuzz_Auto extends LinearOpMode {
     private DcMotorEx SecondaryShooter;
     private DcMotor Flower;
     private Servo Kicker;
+    private CRServo Agitator;
     private GoBildaPinpointDriver gyro;
     private Limelight3A limelight;
 
@@ -123,7 +125,7 @@ public class BioBuzz_Auto extends LinearOpMode {
                 Servo.class,
                 "Kicker"
         );
-
+        Agitator = hardwareMap.get(CRServo.class, "Agitator");
 
         // -------------------------
         // Motor Configuration
@@ -197,7 +199,7 @@ public class BioBuzz_Auto extends LinearOpMode {
 
         // Wait for driver to press PLAY
         waitForStart();
-        Kicker.setPosition(.15);
+        Kicker.setPosition(.24);
 
         if (opModeIsActive()) {
 
@@ -377,12 +379,13 @@ public class BioBuzz_Auto extends LinearOpMode {
         Shooter.setVelocity(ShooterSpeed);
         SecondaryShooter.setVelocity(SecondaryShooterSpeed);
         sleep(4000);
+        Agitator.setPower(1);
         Kicker.setPosition(.4);
         sleep(5000);
         Shooter.setVelocity(0);
         SecondaryShooter.setVelocity(0);
         Intake.setVelocity(0);
-        Kicker.setPosition(.15);
+        Kicker.setPosition(.24);
     }
 
     public void intake() {

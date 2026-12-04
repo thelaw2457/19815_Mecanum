@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
@@ -35,6 +36,7 @@ public class BioBuzz_AutoUntippedSide extends LinearOpMode {
     public static double KI_HEADING = 0.0001;
     public static double KD_HEADING = 0.001;
     private DcMotor FrontLeft;
+    private CRServo Agitator;
     private DcMotorEx secondaryShooter;
     private DcMotor FrontRight;
     private DcMotor BackLeft;
@@ -44,7 +46,7 @@ public class BioBuzz_AutoUntippedSide extends LinearOpMode {
     private DcMotor Flower;
     private Servo Kicker;
     private GoBildaPinpointDriver gyro;
-    private Servo Hood;
+
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -52,6 +54,10 @@ public class BioBuzz_AutoUntippedSide extends LinearOpMode {
         // -------------------------
         // Hardware Mapping
         // -------------------------
+        Agitator = hardwareMap.get(
+                CRServo.class,
+                "Agitator"
+        );
         secondaryShooter = hardwareMap.get(
                 DcMotorEx.class,
                 "Shooter2"
@@ -60,7 +66,7 @@ public class BioBuzz_AutoUntippedSide extends LinearOpMode {
                 GoBildaPinpointDriver.class,
                 "gyro"
         );
-        Hood = hardwareMap.get(Servo.class, "Hood");
+
 
         FrontLeft = hardwareMap.get(
                 DcMotor.class,
@@ -309,15 +315,17 @@ public class BioBuzz_AutoUntippedSide extends LinearOpMode {
         secondaryShooter.setVelocity(SecondaryShooterSpeed);
         sleep(4000);
         Kicker.setPosition(.4);
+        Agitator.setPower(1);
         sleep(5000);
-        Kicker.setPosition(.15);
+        Kicker.setPosition(.24);
         sleep(1000);
         Kicker.setPosition(.4);
         sleep(1000);
         Shooter.setVelocity(0);
         secondaryShooter.setVelocity(0);
         Intake.setVelocity(0);
-        Kicker.setPosition(.15);
+        Kicker.setPosition(.24);
+        Agitator.setPower(0);
 
     }
 
