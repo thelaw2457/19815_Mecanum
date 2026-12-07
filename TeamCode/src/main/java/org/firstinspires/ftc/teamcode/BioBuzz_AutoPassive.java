@@ -43,7 +43,7 @@ public class BioBuzz_AutoPassive extends LinearOpMode {
     private DcMotor Flower;
     private Servo Kicker;
     private GoBildaPinpointDriver gyro;
-    private Servo Hood;
+    //private Servo Hood;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -55,7 +55,7 @@ public class BioBuzz_AutoPassive extends LinearOpMode {
                 GoBildaPinpointDriver.class,
                 "gyro"
         );
-        Hood = hardwareMap.get(Servo.class, "Hood");
+        //Hood = hardwareMap.get(Servo.class, "Hood");
 
         FrontLeft = hardwareMap.get(
                 DcMotor.class,
@@ -164,7 +164,8 @@ public class BioBuzz_AutoPassive extends LinearOpMode {
 
 
             // Drive forward at 0.4 power for 1.0 second
-            drive(0.4, 0.4, 0, 0, .3);
+            sleep(27000);
+            drive(-0.4, -0.4, -0.4, -0.4, .4);
 
 
 //driveToPositionPID(double targetX_mm, double targetY_mm, double targetHeadingDeg, int shooterSpeed, double kickerPos, double intakeSpeed, int flowerPos, double timeoutSeconds)
@@ -293,7 +294,7 @@ public class BioBuzz_AutoPassive extends LinearOpMode {
     }
 
     public void shoot(int ShooterSpeed) {
-        Hood.setPosition(.855);
+        //Hood.setPosition(.855);
         Shooter.setVelocity(ShooterSpeed);
         sleep(3000);
         Kicker.setPosition(.29);

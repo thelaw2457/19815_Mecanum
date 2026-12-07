@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -32,6 +33,7 @@ public class BioBuzz_Auto extends LinearOpMode {
     private DcMotorEx Intake;
     private DcMotorEx Shooter;
     private Servo Kicker;
+    private CRServo Agitator;
     private GoBildaPinpointDriver gyro;
 
     @Override

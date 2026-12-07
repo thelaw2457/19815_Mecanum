@@ -7,27 +7,26 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 
-@TeleOp(name = "BiobuzzTeleop", group = "tutorial")
+@TeleOp(name = "BiobuzzTeleopFeedForward", group = "tutorial")
 public class Biobuzz_Teleop_feedForward extends LinearOpMode {
 
     // -------------------------
     // Shooter Feedforward PID (PIDF) Coefficients
     // -------------------------
-    public static double SHOOTER_P = 10.0;
-    public static double SHOOTER_I = 3.0;
-    public static double SHOOTER_D = 5.0;
-    public static double SHOOTER_F = 12.0; // Feedforward term
-    public static double SECONDARYSHOOTER_P = 10.0;
-    public static double SECONDARYSHOOTER_I = 3.0;
-    public static double SECONDARYSHOOTER_D = 5.0;
-    public static double SECONDARYSHOOTER_F = 12.0; // Feedforward term
+    public static double SHOOTER_P = 0.001;
+    public static double SHOOTER_I = 0.0001;
+    public static double SHOOTER_D = 0.00005;
+    public static double SHOOTER_F = 0.00048; // Feedforward term
+    public static double SECONDARYSHOOTER_P = 0.001;
+    public static double SECONDARYSHOOTER_I = 0.0001;
+    public static double SECONDARYSHOOTER_D = 0.00005;
+    public static double SECONDARYSHOOTER_F = 0.00048; // Feedforward term
     private DcMotor FrontLeft;
     private CRServo Agitator;
     private DcMotor FrontRight;
@@ -84,19 +83,14 @@ public class Biobuzz_Teleop_feedForward extends LinearOpMode {
         Intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         Shooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        Shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        Shooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         Shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         SecondaryShooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        SecondaryShooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        SecondaryShooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         SecondaryShooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-
-        // Configure Feedforward PID (PIDF) for shooter velocity control
-        PIDFCoefficients shooterPIDF = new PIDFCoefficients(SHOOTER_P, SHOOTER_I, SHOOTER_D, SHOOTER_F);
-        Shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, shooterPIDF);
+        // Initialize Feedforward PID (PIDF) controllers for shooters
         shooterPIDFController = new ShooterPIDFController(SHOOTER_P, SHOOTER_I, SHOOTER_D, SHOOTER_F);
-        PIDFCoefficients secondaryshooterPIDF = new PIDFCoefficients(SECONDARYSHOOTER_P, SECONDARYSHOOTER_I, SECONDARYSHOOTER_D, SECONDARYSHOOTER_F);
-        SecondaryShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, secondaryshooterPIDF);
         secondaryshooterPIDFController = new ShooterPIDFController(SECONDARYSHOOTER_P, SECONDARYSHOOTER_I, SECONDARYSHOOTER_D, SECONDARYSHOOTER_F);
 
 
@@ -174,35 +168,45 @@ public class Biobuzz_Teleop_feedForward extends LinearOpMode {
             }
 
 
+            // -------------------------
+            // Shooter PIDF Control (Shooter & SecondaryShooter)
+            // -------------------------
+            double targetShooter1Velocity = 0;
+            double targetShooter2Velocity = 0;
+
             if (gamepad2.y) {
                 Intake.setVelocity(1500);
-                Shooter.setVelocity(687);//1800
-                //Shooter.setVelocityPIDFCoefficients(0, 0, 0, 0);
-                SecondaryShooter.setVelocity(965);
-
-
+                targetShooter1Velocity = 675;  // 1800
+                targetShooter2Velocity = 965;
             }
-
-
             if (gamepad2.a) {
-
-
-                SecondaryShooter.setVelocity(closeSpeed);
-                Shooter.setVelocity(closeSpeed); //1400
-
+                targetShooter1Velocity = closeSpeed; // 1400
+                targetShooter2Velocity = closeSpeed; // 1400
             }
             if (gamepad2.b) {
-                SecondaryShooter.setVelocity(625);
-
-
-                Shooter.setVelocity(800);
-
+                targetShooter1Velocity = 800;
+                targetShooter2Velocity = 625;
             }
             if (gamepad2.x) {
-                Shooter.setVelocity(0);
-                SecondaryShooter.setVelocity(0);
-                Agitator.setPower(0);
+
+                targetShooter1Velocity = 0;
+                targetShooter2Velocity = 0;
+
             }
+
+            // Update PIDF parameters dynamically
+            shooterPIDFController.setPIDF(SHOOTER_P, SHOOTER_I, SHOOTER_D, SHOOTER_F);
+            secondaryshooterPIDFController.setPIDF(SECONDARYSHOOTER_P, SECONDARYSHOOTER_I, SECONDARYSHOOTER_D, SECONDARYSHOOTER_F);
+
+            // Compute software PIDF motor powers
+            double currentVel1 = Shooter.getVelocity();
+            double currentVel2 = SecondaryShooter.getVelocity();
+
+            double power1 = shooterPIDFController.calculate(currentVel1, targetShooter1Velocity);
+            double power2 = secondaryshooterPIDFController.calculate(currentVel2, targetShooter2Velocity);
+
+            Shooter.setPower(power1);
+            SecondaryShooter.setPower(power2);
 
 
             if (gamepad1.right_trigger > .4) {
@@ -313,14 +317,19 @@ public class Biobuzz_Teleop_feedForward extends LinearOpMode {
             telemetry.addData("Shooter Trigger",
                     "%.2f", gamepad1.right_trigger);
 
-            telemetry.addData("SecondShooterSpeed",
-                    "%.1f ticks/sec", SecondaryShooter.getVelocity());
-            telemetry.addData("secondaryShooterRPM",
+            telemetry.addData("Shooter 1 Target",
+                    "%.1f ticks/sec", targetShooter1Velocity);
+            telemetry.addData("Shooter 1 Speed",
+                    "%.1f ticks/sec", currentVel1);
+            telemetry.addData("Shooter 1 Power",
+                    "%.2f", power1);
 
-
-                    telemetry.addData("Shooter Velocity", Shooter.getVelocity()));
-
-            telemetry.addData("Shooter Rpm", midSpeed);
+            telemetry.addData("Shooter 2 Target",
+                    "%.1f ticks/sec", targetShooter2Velocity);
+            telemetry.addData("Shooter 2 Speed",
+                    "%.1f ticks/sec", currentVel2);
+            telemetry.addData("Shooter 2 Power",
+                    "%.2f", power2);
 
             telemetry.addData("Kicker",
                     "%.2f", Kicker.getPosition());
