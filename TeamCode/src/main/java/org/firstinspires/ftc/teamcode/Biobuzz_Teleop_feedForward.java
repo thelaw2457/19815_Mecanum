@@ -269,24 +269,20 @@ public class Biobuzz_Teleop_feedForward extends LinearOpMode {
                 Flower.setPower(.5);*/
             }
             if (gamepad1.dpad_left) {
-                Flower.setTargetPosition(-70);
-                Flower.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                Flower.setPower(.5);
-
-
-            }
-            if (gamepad1.dpad_right) {
                 Flower.setTargetPosition(-90);
-
-
                 Flower.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 Flower.setPower(.4);
                 sleep(250);
                 Flower.setTargetPosition(-100);
-
-
                 Flower.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 Flower.setPower(.4);
+
+
+            }
+            if (gamepad1.dpad_right) {
+                Flower.setTargetPosition(0);
+                Flower.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                Flower.setPower(.5);
 
             }
 
