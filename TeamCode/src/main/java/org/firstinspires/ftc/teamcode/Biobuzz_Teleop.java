@@ -248,7 +248,7 @@ public class Biobuzz_Teleop extends LinearOpMode {
 
 
             if (gamepad1.dpad_up) {
-                flowerServo.setPosition(.7);
+                flowerServo.setPosition(.9);
                 flowerWheelServo.setPower(1);
                 Intake.setPower(1);
                 /*Flower.setTargetPosition(-90);
