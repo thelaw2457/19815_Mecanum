@@ -251,7 +251,7 @@ public class Biobuzz_Teleop_feedForward extends LinearOpMode {
             if (gamepad1.dpad_up) {
                 flowerServo.setPosition(.9);
                 flowerWheelServo.setPower(1);
-                Intake.setPower(1);
+                //Intake.setPower(1);
                 /*Flower.setTargetPosition(-90);
                 Flower.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 Flower.setPower(.4);
@@ -263,7 +263,7 @@ public class Biobuzz_Teleop_feedForward extends LinearOpMode {
             if (gamepad1.dpad_down) {
                 flowerServo.setPosition(.2);
                 flowerWheelServo.setPower(0);
-                Intake.setPower(0);
+                //Intake.setPower(0);
                 /*Flower.setTargetPosition(0);
                 Flower.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 Flower.setPower(.5);*/
