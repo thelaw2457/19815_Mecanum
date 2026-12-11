@@ -40,8 +40,11 @@ public class BIobuzzPositionAuto extends LinearOpMode {
 
 
     private Servo Kicker;
-    private DcMotor Flower;
     private DcMotorEx SecondaryShooter;
+
+    private Servo flowerServo;
+    private CRServo flowerWheelServo;
+    private DcMotor Flower;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -63,6 +66,9 @@ public class BIobuzzPositionAuto extends LinearOpMode {
 
         Kicker = hardwareMap.get(Servo.class, "Kicker");
         Flower = hardwareMap.get(DcMotor.class, "Flower");
+        flowerServo = hardwareMap.get(Servo.class, "flowerServo");
+        flowerWheelServo = hardwareMap.get(CRServo.class, "flowerWheelServo");
+
 
         // -------------------------
         // Motor Configuration
@@ -123,6 +129,7 @@ public class BIobuzzPositionAuto extends LinearOpMode {
         );
         gyro.setPosition(startingPosition);
         Kicker.setPosition(.21);
+        flowerServo.setPosition(.5);
 
         telemetry.addData("Status", "Initialized and Ready");
         telemetry.update();
@@ -232,9 +239,13 @@ public class BIobuzzPositionAuto extends LinearOpMode {
         Flower.setTargetPosition(-110);
         Flower.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         Flower.setPower(1);
+        flowerServo.setPosition(0);
+        flowerWheelServo.setPower(1);
         Intake.setVelocity(1500);
         sleep(1000);
         Intake.setVelocity(0);
+        flowerServo.setPosition(.5);
+        flowerWheelServo.setPower(0);
     }
     /**
      * Closed-loop PID positioning controller using GoBilda Pinpoint Odometry.

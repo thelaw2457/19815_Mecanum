@@ -40,6 +40,8 @@ public class Biobuzz_Teleop extends LinearOpMode {
 
     private Servo Kicker;
     private DcMotor Flower;
+    private Servo flowerServo;
+    private CRServo flowerWheelServo;
     private DcMotorEx SecondaryShooter;
 
 
@@ -63,6 +65,8 @@ public class Biobuzz_Teleop extends LinearOpMode {
 
         Kicker = hardwareMap.get(Servo.class, "Kicker");
         Flower = hardwareMap.get(DcMotor.class, "Flower");
+        flowerServo = hardwareMap.get(Servo.class, "flowerServo");
+        flowerWheelServo = hardwareMap.get(CRServo.class, "flowerWheelServo");
 
 
         // -------------------------
@@ -107,7 +111,8 @@ public class Biobuzz_Teleop extends LinearOpMode {
 
 
         Kicker.setPosition(.21);
-
+        flowerServo.setPosition(.2);
+        flowerWheelServo.setPower(0);
 
         telemetry.addLine("Initialized");
         telemetry.addData("X Offset",
@@ -243,18 +248,24 @@ public class Biobuzz_Teleop extends LinearOpMode {
 
 
             if (gamepad1.dpad_up) {
-                Flower.setTargetPosition(-90);
+                flowerServo.setPosition(.7);
+                flowerWheelServo.setPower(1);
+                Intake.setPower(1);
+                /*Flower.setTargetPosition(-90);
                 Flower.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 Flower.setPower(.4);
                 sleep(250);
                 Flower.setTargetPosition(-100);
                 Flower.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                Flower.setPower(.4);
+                Flower.setPower(.4);*/
             }
             if (gamepad1.dpad_down) {
-                Flower.setTargetPosition(0);
+                flowerServo.setPosition(.2);
+                flowerWheelServo.setPower(0);
+                Intake.setPower(0);
+               /* Flower.setTargetPosition(0);
                 Flower.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                Flower.setPower(.5);
+                Flower.setPower(.5);*/
             }
             if (gamepad1.dpad_left) {
                 Flower.setTargetPosition(-70);
